@@ -84,6 +84,7 @@ h1,h2{font-weight:800;line-height:1.040;letter-spacing:-.02em;margin:0;text-wrap
 #sheet li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;font-size:15px;line-height:1.38}
 #sheet li i{width:48px;height:48px;border-radius:14px;background:#443a68;display:grid;place-items:center}
 #sheet li svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:500px){#sheet>div{width:min(100%,780px);padding:16px 24px calc(14px + var(--sb));border-radius:22px 22px 0 0}#sheet h2{font-size:19px;margin-bottom:12px}#sheet ol{grid-template-columns:1fr 1fr;gap:10px 22px;margin-bottom:14px}#sheet li{grid-template-columns:40px 1fr;font-size:13px}#sheet li i{width:40px;height:40px}#shx{min-height:50px!important}}
 #shx{width:100%;min-height:58px;border-radius:18px;background:var(--acc);font-weight:800;font-size:18px}
 #vid{position:absolute;z-index:6;left:0;top:0;width:var(--gw);height:var(--gh);background:rgba(8,4,20,.84);opacity:0;transition:opacity .35s;display:grid;place-items:center;perspective:1500px}
 #vid.on{opacity:1}
@@ -122,10 +123,10 @@ h1,h2{font-weight:800;line-height:1.040;letter-spacing:-.02em;margin:0;text-wrap
   <div id="toast" role="status"><b></b><span></span></div>
   <section id="vid" hidden><div id="ph"><video id="v" src="m/greet.mp4" poster="m/greet.jpg" playsinline webkit-playsinline preload="none"></video></div><button id="vx" aria-label="Закрыть">✕</button></section>
   <section id="sheet" hidden><div><h2>Играть как в приложении</h2><ol>
-    <li><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span>Быстро: смахни вверх по экрану, и строка браузера свернётся</span></li>
-    <li><i><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg></i><span>Насовсем: нажми «Поделиться» (Share) в браузере</span></li>
-    <li><i><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i><span>Выбери «На экран „Домой“» (Add to Home Screen)</span></li>
-    <li><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span>Открой значок. Строки браузера больше нет, игра работает и без интернета</span></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span>Быстро: смахни вверх, строка браузера свернётся</span></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg></i><span>Насовсем: «Поделиться» (Share), в Safari бывает под кнопкой •••</span></li>
+    <li><i><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i><span>«На экран Домой» (Add to Home Screen)</span></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span>Открой значок. Работает и без интернета</span></li>
   </ol><button id="shx">Понятно</button></div></section>
   <i id="sa" aria-hidden="true"></i>
   <label id="haps" aria-hidden="true"><input type="checkbox" switch tabindex="-1"><span id="hap"></span></label>
@@ -1180,7 +1181,7 @@ function load(i){
   G.lv=i;L=build(LV[i].mk);P=newP(T*2.5,(ROWS-2)*T);B=null;G.bs=null;sh=[];hz=[];pt=[];pet=null;HO=null;G.hearts=5;G.ban=3;G.cam=0;G.lim=0;G.freeze=0;
   G.lvTok=G.tok;G.bal=100;G.dry=0;G.subs=G.sd=GOAL[i][0];G.fly=[];G.vt=[];G.btn=null;G.fin=0;G.leaver=null;G.leave=0;G.idl=0;G.duoT=0;G.lvT=0;
   {const n=L.K.filter(k=>k.k==='view').length;G.per=n?Math.round((GOAL[i][1]-GOAL[i][0])*.7/n/100)*100:0}
-  G.ag=[0,2,4,5][i];L.S.filter(q=>q.k==='cp').forEach((q,k)=>{q.n=G.ag+k;if(q.n>4)q.n=4});ag=Array.from({length:G.ag},(_,k)=>({x:P.x-60-k*30,y:P.y-90,cd:k*.3}));
+  G.ag=[0,2,4,5][i];L.S.filter(q=>q.k==='cp').forEach((q,k)=>{q.n=G.ag+k>4?-1:G.ag+k});ag=Array.from({length:G.ag},(_,k)=>({x:P.x-60-k*30,y:P.y-90,cd:k*.3}));
   CKS.forEach((_,k)=>{if(k<i||k>i+1)delete CKS[k]});prep(i);UI.city?.(i);ambience(i);
 }
 const CITY=()=>G.st==='title'?(G.tc||0):Math.min(G.lv,3);
@@ -1268,7 +1269,7 @@ function hero(dt){
   if(p.y>WH+150){G.fall++;sfx.splash();for(let i=0;i<14;i++)pt.push({k:'d',x:p.x+rnd(-20,20),y:WH-10,vx:rnd(-120,120),vy:rnd(-460,-180),r:rnd(3,7),l:.8,m:.7,c:pick(['#cfe6ff','#fff','#9fc6ee'])});if(G.lv===0)VO.say('neva',{pri:2,cool:45});hurt(0,true);if(G.st==='play'&&!p.re){p.x=p.sx;p.y=p.sy;p.vx=p.vy=0;p.inv=2}p.re=false}
   for(const h of L.H)if(p.x+13>h.x&&p.x-13<h.x+h.w&&p.y>h.y-26&&p.y<=h.y+4){hurt(p.vx>0?-1:1);p.vy=-620;break}
   for(const k of L.K)if(!k.got&&Math.abs(k.x-p.x)<46&&Math.abs(k.y-(p.y-46))<68)take(k);
-  for(const s of L.S)if(s.k==='cp'&&!s.on&&p.x>s.x-20){s.on=true;p.ck={x:s.x,y:s.y};sfx.save();const n=G.ag<5?G.ag++:4;if(!ag[n])ag[n]={x:s.x,y:s.y-84,cd:1};float(s.x,s.y-150,AG[n][0]+' подключён');burst(s.x,s.y-84,[AG[n][1],'#fff'],22,320);VO.say('agent',{pri:1,cool:70})}
+  for(const s of L.S)if(s.k==='cp'&&!s.on&&p.x>s.x-20){s.on=true;p.ck={x:s.x,y:s.y};sfx.save();if(G.ag>=5){float(s.x,s.y-90,'Сохранено');burst(s.x,s.y-40,['#7dffb0','#fff'],14,240)}else{const n=G.ag++;if(!ag[n])ag[n]={x:s.x,y:s.y-84,cd:1};float(s.x,s.y-150,AG[n][0]+' подключён');burst(s.x,s.y-84,[AG[n][1],'#fff'],22,320);VO.say('agent',{pri:1,cool:70})}}
   for(const s of L.SL)if(!s.on&&p.x>s.x){s.on=1;sfx.beep();pay(-4,s.x,p.y-140,'−4 дирхама');G.flash=.3}
   for(const d of L.DG)if(!d.on&&Math.abs(p.x-d.x)<70){d.on=1;pet={x:d.x,y:d.y,vy:0,t:0};sfx.bark();float(d.x,d.y-80,'Погладил','#ffe9b0');achieve('dog','Погладил собаку с биркой')}
   if(L.goal&&p.x>L.goal.x-10&&!G.leave){G.leave=1.9;sfx.win();G.subs=GOAL[G.lv][1];G.pop=1;p.vx=0;float(L.goal.x,L.goal.y-240,['100 000 подписчиков!','500 000 подписчиков!','999 000. Одного не хватает'][G.lv]);burst(L.goal.x,L.goal.y-90,['#ffd23f','#fff','#ff9a66'],34,420)}
@@ -1460,9 +1461,9 @@ function world(){
   for(const s of L.S){if(!vis(s.x,400))continue;
     if(s.k==='sign'){const z=TK();if(z>1){g.save();g.translate(s.x,s.y);g.scale(z,z);g.translate(-s.x,-s.y)}g.font=F(18,600);const w=Math.max(...s.tx.map(t=>g.measureText(t).width))+46,h=s.tx.length*28+30,y=s.y-132-h,lk=Math.min(lv,2),f=[['#4a5668','#f4f1f8','#2a2638'],['#7a4a2e','#fff3dc','#4a2418'],['#2a2550','#1d1840','#fff']][lk];
       for(const q of[-.3,.3])rf(g,s.x+w*q-5,s.y-138,10,138,2,f[0]);rf(g,s.x-w/2-6,y-4,w+12,h+12,15,'rgba(20,8,24,.35)');rf(g,s.x-w/2-6,y-7,w+12,h+12,15,f[0]);rf(g,s.x-w/2,y-1,w,h,10,f[1]);if(lk===2){g.save();rr(g,s.x-w/2+4,y+3,w-8,h-8,7);g.lineWidth=2.500;g.strokeStyle='#46e0ff';g.globalAlpha=.7+.3*Math.sin(G.t*5);g.stroke();g.restore()}g.fillStyle=f[2];g.textAlign='center';s.tx.forEach((t,i)=>g.fillText(t,s.x,y+34+i*28));if(z>1)g.restore()}
-    else{const n=s.n,y=s.y;rf(g,s.x-36,y-54,72,54,[11,11,0,0],'#2a1420');rf(g,s.x-30,y-48,60,42,7,s.on?lg(g,0,y-48,0,y-6,lit(AG[n][1],.25),AG[n][1]):'#6f6570');
+    else{const n=Math.max(0,s.n),y=s.y;rf(g,s.x-36,y-54,72,54,[11,11,0,0],'#2a1420');rf(g,s.x-30,y-48,60,42,7,s.on?lg(g,0,y-48,0,y-6,lit(AG[n][1],.25),AG[n][1]):'#6f6570');
       if(s.on)ln(g,[[s.x-13,y-27],[s.x-3,y-17],[s.x+15,y-37]],7,'#2a1018');else poly(g,[[s.x+5,y-43],[s.x-12,y-23],[s.x-1,y-23],[s.x-5,y-9],[s.x+12,y-29],[s.x+1,y-29]],'#fff');
-      if(!s.on){g.save();g.translate(s.x,y-84+Math.sin(G.t*2)*1.500);g.scale(1.250,1.250);agent(g,n,G.t,0);g.restore();g.font=F(17,600);const w=g.measureText(AG[n][0]).width+28;rf(g,s.x-w/2,y-170,w,31,10,'#fff');g.fillStyle='#2a1018';g.textAlign='center';g.fillText(AG[n][0],s.x,y-148.500)}}}
+      if(!s.on&&s.n>=0){g.save();g.translate(s.x,y-84+Math.sin(G.t*2)*1.500);g.scale(1.250,1.250);agent(g,n,G.t,0);g.restore();g.font=F(17,600);const w=g.measureText(AG[n][0]).width+28;rf(g,s.x-w/2,y-170,w,31,10,'#fff');g.fillStyle='#2a1018';g.textAlign='center';g.fillText(AG[n][0],s.x,y-148.500)}}}
   for(const k of L.K)if(!k.got&&vis(k.x,80)){const x=k.x,y=k.y;if(k.k==='tok')token(g,x,y,G.t+k.ph);else if(k.k==='pay')stripe(g,x,y,G.t,'+$49.00');else if(k.k==='food')at(g,x,y,c=>food(c,Math.min(lv,2),G.t),1.150);else if(k.k==='view')at(g,x,y+1,c=>{viewer(c,k.sk,G.t+k.ph);follow(c,-40,G.t+k.ph)},1.250);else if(k.k==='one')at(g,x,y-14,c=>one10(c,G.t));
     else if(k.k==='duo')at(g,x,y-8+Math.sin(G.t*3)*5,c=>{glow(c,0,0,84,'#7fa8ff',.6);duo(c,G.t,ease.io(clamp(Math.sin(G.t*1.300)*.9+.5,0,1)),27)},1,Math.sin(G.t*1.700)*.06);
     else if(k.k==='mag')at(g,x,y+Math.sin(G.t*2.400)*5,c=>{glow(c,0,0,60,'#fff3b0',.6);magnet(c,k.id)},.9,Math.sin(G.t*2)*.08)}
